@@ -1,151 +1,89 @@
 # HyperOS Gym
 
-## [↓ Descargar versión para PC (ZIP)](https://github.com/VibeOpenDev/HyperOS-Gym-Open/archive/refs/tags/v1.6.2-beta.2.zip)
+## [↓ ZIP de código fuente para PC](https://github.com/VibeOpenDev/HyperOS-Gym-Open/archive/refs/tags/v1.6.2-beta.2.zip)
 
-## [↓ Descargar APK para Android](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/download/v1.6.2-beta.2/HyperOS-Gym-Public-1.6.2-beta.2.apk)
+## [↓ Descargar APK firmado para Android](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/download/v1.6.2-beta.2/HyperOS-Gym-Public-1.6.2-beta.2.apk)
 
-Las dos descargas corresponden a la **versión 1.6.2-beta.2**. El ZIP de PC contiene el código fuente y requiere Node.js 22 o posterior. El APK es el instalador firmado para Android.
+Ambas descargas corresponden a **1.6.2-beta.2**. En PC necesitas Node.js 22 o posterior y un navegador. En Android puedes abrir el APK en el teléfono para instalarlo.
 
-HyperOS Gym es una aplicación de código abierto para planificar rutinas, registrar series y seguir tu progreso. Funciona en Android y en el navegador de tu PC. Tus entrenamientos se guardan en tu dispositivo.
+[Ver la beta y sus archivos en GitHub](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/tag/v1.6.2-beta.2)
 
-<p align="center">
-  <img src="public/logo.svg" alt="Logo de HyperOS Gym" width="112">
-</p>
+Planifica rutinas de fuerza e hipertrofia, registra tus series y consulta tu progreso en una app gratuita para navegador y Android.
 
-[Versión 1.6.2-beta.2](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/tag/v1.6.2-beta.2) · [Licencia MIT](LICENSE)
+## Qué puedes hacer
 
-## Contenido
+| Área | Funciones |
+| --- | --- |
+| Entrenamiento | Registra series, carga, repeticiones y RIR. Usa el temporizador de descanso y consulta cargas anteriores. |
+| Rutina actual | Planifica días de entrenamiento, abre tu rutina activa y elige la sesión que quieres iniciar. Explora el catálogo por ejercicio o músculo. |
+| Historial | Consulta sesiones anteriores, volumen, fuerza estimada y medidas corporales. |
+| Referencias | Guarda referencias disponibles para consultarlas sin conexión y añade fotos o vídeos propios a ejercicios. |
 
-- [Primeros pasos en PC](#cómo-usarlo-en-pc) y [Android](#cómo-usarlo-en-android)
-- [Registro de un entrenamiento](#registra-tu-primer-entrenamiento)
-- [Referencias de ejercicios](#referencias-de-ejercicios)
-- [Tecnologías y estructura](#tecnologías-y-estructura)
-- [Desarrollo web](#desarrollo-web) y [Android](#android)
-- [Seguridad de la compilación](#seguridad-de-las-herramientas-de-compilación)
-- [Datos y conexiones](#datos-y-conexiones)
-- [Hoja de ruta y contribuciones](#hoja-de-ruta)
-- [Preguntas frecuentes](#preguntas-frecuentes)
-- [Licencia y créditos](#créditos)
+**En esta beta**, puedes elegir qué sesión iniciar. La sesión conserva los ejercicios elegidos y se guarda con la fecha local en que empezó.
 
-## Cómo usarlo en PC
-
-1. En [Releases](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases), abre **Assets** y descarga **Source code (zip)** y descomprímelo.
-2. Instala **Node.js 22 o posterior**. Abre una terminal en la carpeta descomprimida que contiene `package.json`.
-3. Ejecuta `npm ci` y luego `npm run dev`.
-4. Abre en tu navegador la dirección local que muestra la terminal. Déjala abierta mientras usas la app.
-
-El ZIP contiene el código fuente. Esta beta no incluye un instalador de escritorio. Si quieres llevar tus entrenamientos de un dispositivo a otro, exporta un respaldo JSON en **Ajustes → Datos** e impórtalo en el otro dispositivo.
-
-## Cómo usarlo en Android
-
-1. Abre el enlace **Descargar APK para Android** de arriba desde tu teléfono.
-2. Abre el APK descargado y completa el diálogo de instalación de Android.
-3. Abre **HyperOS Gym** y elige o crea una rutina.
-
-Antes de desinstalar o de cambiar a una edición con otra firma, exporta tus registros desde **Ajustes → Datos**. Conserva por separado las fotos y los vídeos personales que quieras trasladar.
-
-## Registra tu primer entrenamiento
-
-1. Abre tu rutina activa e inicia la sesión del día.
-2. Registra una serie, por ejemplo **8 repeticiones con 40 kg y RIR 2**. RIR 2 significa que estimas que podrías haber hecho dos repeticiones más.
-3. Usa el temporizador de descanso y registra la siguiente serie.
-4. Al terminar, abre el historial para consultar el rendimiento. En métricas puedes revisar el volumen, el 1RM estimado y las medidas corporales.
+## Flujo de uso
 
 ~~~mermaid
 flowchart LR
-    A[Elegir rutina] --> B[Iniciar sesión]
-    B --> C[Registrar series]
-    C --> D[Consultar el historial]
+    A[Crear o elegir rutina] --> B[Elegir la sesión]
+    B --> C[Registrar series y descansos]
+    C --> D[Guardar entrenamiento]
+    D --> E[Consultar historial y métricas]
+    E --> F[Exportar respaldo si lo necesitas]
 ~~~
 
-## Referencias de ejercicios
+Por ejemplo, registra una serie ficticia de **8 repeticiones con 40 kg y RIR 2**. RIR 2 significa que calculas que te quedaban dos repeticiones en reserva.
 
-Puedes guardar las referencias disponibles por ejercicio, rutina activa, selección o catálogo. Las fotos y los vídeos personales se guardan en el dispositivo y quedan fuera del respaldo JSON. Puedes quitarlos desde la ficha. El restablecimiento de fábrica también los elimina.
+## Instalación y recomendaciones
 
-## Tecnologías y estructura
+### PC o navegador
 
-| Área | Tecnología en esta beta |
-| --- | --- |
-| Interfaz | React 19.2.8, TypeScript 5.9.3 y Tailwind CSS 4.3.3 |
-| Gráficos | Recharts 2.15.4 |
-| Datos locales | IndexedDB con Dexie 4.4.5 y Cache Storage para referencias |
-| Web y PWA | Vite 6.4.6 y Workbox |
-| Android | Capacitor 8.6.3, Java, XML y Gradle |
+1. Instala Node.js 22 o posterior y usa un navegador moderno.
+2. Descarga y descomprime el ZIP.
+3. Abre una terminal en la carpeta que contiene `package.json` y ejecuta:
 
-~~~text
-HyperOS-Gym/
-├── android/       # Proyecto Android y verificación nativa
-├── public/        # Iconos y logo
-├── src/
-│   ├── components/ # Rutinas, sesiones, catálogo, métricas y ajustes
-│   ├── data/       # Catálogo, plantillas y datos de ejemplo
-│   ├── db/         # Esquema de IndexedDB
-│   ├── hooks/
-│   ├── types/
-│   └── utils/
-├── package.json
-├── LICENSE
-└── THIRD_PARTY_NOTICES.txt
+~~~bash
+npm ci
+npm run dev
 ~~~
 
-## Desarrollo web
+4. Abre la dirección que indica Vite y deja la terminal abierta mientras uses la app.
 
-Instala las dependencias del archivo de bloqueo con `npm ci` y ejecuta `npm run dev`. Para generar la versión web, usa `npm run build`.
+Usa el mismo perfil y la misma dirección del navegador al volver a abrirla. La app guarda sus datos en el almacenamiento de ese navegador.
 
-Las compilaciones normal y de archivo único verifican los nombres y el contenido de los tres iconos de `public/`. Para cambiar un icono, revisa el recurso y actualiza su huella en `vite.public-assets.ts`. Guarda los respaldos personales fuera de esa carpeta.
+### Android
 
-## Android
+1. Descarga el APK desde el enlace oficial de esta página.
+2. Abre el archivo y sigue el diálogo de instalación de Android.
+3. Abre HyperOS Gym y elige o crea una rutina.
 
-Con el SDK de Android y el JDK compatibles con el proyecto, ejecuta `npm run apk:sync` y abre el directorio `android/` en Android Studio. Las versiones de producción requieren una llave de firma propia almacenada fuera de este directorio.
+Antes de desinstalar o cambiar de edición, exporta un respaldo. Haz la primera sesión con datos ficticios si quieres familiarizarte con el flujo.
 
-Antes de empaquetar, Gradle ejecuta `verifyNativeInputs` con Node.js. El control compara los archivos de `android/app/src/` con `android/app/approved-native-inputs.json`, comprueba la configuración generada por Capacitor y coteja los recursos web sincronizados con `dist/`. Si se modifica un recurso nativo, revisa su contenido antes de actualizar la huella SHA-256. Para XML y Java calcula la huella con finales de línea LF. Un cambio de plugins o del formato de salida web también requiere revisar las reglas de `verify-native-inputs.mjs`.
+## Datos y privacidad
 
-## Seguridad de las herramientas de compilación
+Usar la app es gratis. Las rutinas, medidas y entrenamientos se guardan en tu dispositivo. Puedes exportar e importar un respaldo JSON en **Ajustes → Datos**. Guarda el archivo en un lugar privado y conserva por separado las fotos y vídeos personales, que quedan fuera del JSON.
 
-En esta beta, el CLI de Capacitor 8.6.3 usa tar 7.5.24 para extraer sus plantillas Android durante la sincronización. El archivo de la plantilla Cordova procede del paquete instalado del CLI. La restauración de entrenamientos en Ajustes lee archivos JSON. El aviso alto afecta al equipo que ejecuta la herramienta de extracción.
+La descarga inicial de referencias requiere conexión y depende de los recursos disponibles. Las fuentes remotas y los enlaces multimedia personalizados pueden conectarse con sus proveedores.
 
-Instala con `npm ci` desde el lock revisado, usa las plantillas incluidas en el CLI y ejecuta la compilación con una cuenta de usuario sin privilegios elevados. Evita sustituir las plantillas por archivos de origen desconocido. Estas medidas reducen la exposición. La corrección sigue pendiente de una versión compatible de Capacitor que admita un tar corregido.
+## Tecnologías
 
-El 3 de diciembre de 2026, `npm audit` señaló cuatro paquetes: tar (alto), glob, minimatch y workbox-build (moderados). Workbox usa glob para seleccionar los archivos de la PWA durante la compilación. Al actualizar estas herramientas, repite la auditoría y comprueba la generación del service worker y la sincronización Android. [Aviso sobre la extracción de archivos](https://github.com/advisories/GHSA-mhqm-9wj8-w7r4)
+- **Interfaz y gráficos** — React, TypeScript, Tailwind CSS y Recharts.
+- **Web y PWA** — Vite y Workbox.
+- **Datos locales** — IndexedDB con Dexie y Cache Storage.
+- **Android** — Capacitor, Java, XML y Gradle.
 
-## Datos y conexiones
+## Reportes y contribuciones
 
-En Android, la app excluye sus datos de las copias automáticas en la nube y de la transferencia del sistema entre teléfonos. En Ajustes → Datos puedes copiar o pegar el respaldo como texto y exportar o importar un archivo JSON. Al exportar en Android, elige el destino en el selector de archivos. Guarda una copia fuera del teléfono. Para recuperarlo en otro dispositivo, importa ese archivo desde Ajustes. Ese archivo puede contener tu perfil, mediciones y entrenamientos. La interfaz usa fuentes remotas. Los enlaces multimedia añadidos a ejercicios personalizados pueden solicitar contenido a sus proveedores.
+Si encuentras un error o tienes una idea, abre una [incidencia](https://github.com/VibeOpenDev/HyperOS-Gym-Open/issues). Indica la versión, la plataforma y qué ocurrió. Si puedes, incluye pasos con datos ficticios.
 
-## Hoja de ruta
+Para proponer un cambio, crea una rama corta y abre un pull request con el motivo y las comprobaciones realizadas. Consulta la [guía de contribución](CONTRIBUTING.md) y la [política de seguridad](SECURITY.md) para conocer el alcance y los datos que conviene incluir. Si encuentras una vulnerabilidad, usa el [formulario privado de GitHub](https://github.com/VibeOpenDev/HyperOS-Gym-Open/security/advisories/new).
 
-- [x] Beta privada con ZIP para PC y APK firmado para Android.
-- [ ] Ampliar las referencias con recursos propios o con permisos confirmados.
-- [ ] Preparar una guía rápida y capturas con datos ficticios.
-- [ ] Verificar el manejo de medios en el próximo APK candidato.
-- [ ] Revisar avisos de dependencias antes de abrir el repositorio.
+## Licencia y créditos
 
-## Cómo contribuir
+El código propio se distribuye bajo [MIT](LICENSE). Puedes usarlo, modificarlo y redistribuirlo bajo los términos de esa licencia.
 
-Si tienes acceso al repositorio, describe el problema con la versión, la plataforma, los pasos y el resultado observado. Usa datos ficticios. Para un cambio de código, abre un pull request desde una rama corta e indica qué verificaste. Los pasos están en la [guía de contribución](CONTRIBUTING.md). Para reportes de seguridad, consulta la [política de seguridad](SECURITY.md).
+- **MuscleMap**, de Melih Colpan, se usó como base del mapa anatómico. [Proyecto](https://github.com/melihcolpan/MuscleMap)
+- **Free Exercise DB** figura como fuente de datos del catálogo. La edición distribuida excluye sus fotografías. [Proyecto](https://github.com/yuhonas/free-exercise-db)
+- **exercises-dataset** se acredita como referencia de datos. Los medios de Gym visual tienen condiciones propias. [Proyecto](https://github.com/hasaneyldrm/exercises-dataset)
 
-## Preguntas frecuentes
-
-<details>
-<summary>¿Puedo registrar entrenamientos sin conexión?</summary>
-
-Sí. El registro es local. Descargar referencias por primera vez requiere conexión y depende de los recursos disponibles.
-
-</details>
-
-<details>
-<summary>¿Cómo traslado mis registros a otro dispositivo?</summary>
-
-Exporta el JSON en **Ajustes → Datos** e impórtalo desde el mismo apartado en el otro dispositivo. Guarda el JSON en un lugar privado y conserva por separado las fotos y los vídeos personales.
-
-</details>
-
-## Créditos
-
-El código propio de HyperOS Gym usa la licencia MIT. Los avisos y condiciones de los componentes externos también se pueden leer sin conexión en **Ajustes → Datos → Licencias y créditos**. [Licencia del proyecto](LICENSE) · [Avisos de terceros](THIRD_PARTY_NOTICES.txt)
-
-Al incorporar código, datos o imágenes de otro repositorio, anota el origen, la versión o revisión y la licencia, conserva los avisos originales y comprueba los permisos específicos de sus recursos multimedia.
-
-- Base visual anatómica adaptada de [MuscleMap](https://github.com/melihcolpan/MuscleMap).
-- El catálogo reconoce a [free-exercise-db](https://github.com/yuhonas/free-exercise-db) como fuente de datos. Esta edición se distribuye sin sus fotografías. [Procedencia de las fotografías](https://github.com/wrkout/exercises.json/blob/master/CONTRIBUTING.md#exercise-images)
-- Los créditos del proyecto también identifican [exercises-dataset](https://github.com/hasaneyldrm/exercises-dataset) como referencia para los datos. Sus GIF y miniaturas de Gym visual tienen condiciones propias. [Aviso del proveedor](https://github.com/hasaneyldrm/exercises-dataset/blob/main/NOTICE.md)
+Consulta [los avisos de terceros](THIRD_PARTY_NOTICES.txt) para las atribuciones y condiciones completas.
