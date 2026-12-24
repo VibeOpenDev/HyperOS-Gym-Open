@@ -1,14 +1,20 @@
 # HyperOS Gym
 
-## [↓ ZIP de código fuente para PC](https://github.com/VibeOpenDev/HyperOS-Gym-Open/archive/refs/tags/v1.6.2-beta.2.zip)
+## Instalación rápida
 
-## [↓ Descargar APK firmado para Android](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/download/v1.6.2-beta.2/HyperOS-Gym-Public-1.6.2-beta.2.apk)
+### [↓ Descargar instalador para Windows x64 (.exe)](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/download/v1.6.2-beta.2/HyperOS-Gym-Setup-v1.6.2-escritorio.1-x64.exe)
 
-Ambas descargas corresponden a **1.6.2-beta.2**. En PC necesitas Node.js 22 o posterior y un navegador. En Android puedes abrir el APK en el teléfono para instalarlo.
+**1.6.2-escritorio.1 · beta sin firma digital.** Abre el instalador y sigue el asistente. No necesitas Node.js.
 
-[Ver la beta y sus archivos en GitHub](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/tag/v1.6.2-beta.2)
+### [↓ Descargar APK firmado para Android](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/download/v1.6.2-beta.2/HyperOS-Gym-Public-1.6.2-beta.2.apk)
+
+**1.6.2-beta.2.** Abre el APK desde tu teléfono para instalarlo.
+
+[Ver las descargas y las huellas SHA-256](https://github.com/VibeOpenDev/HyperOS-Gym-Open/releases/tag/v1.6.2-beta.2)
 
 Planifica rutinas de fuerza e hipertrofia, registra tus series y consulta tu progreso en una app gratuita para navegador y Android.
+
+[Instalación rápida](#instalación-rápida) · [Código fuente para PC](#código-fuente-para-pc-zip)
 
 ## Qué puedes hacer
 
@@ -36,7 +42,9 @@ Por ejemplo, registra una serie ficticia de **8 repeticiones con 40 kg y RIR 2**
 
 ## Instalación y recomendaciones
 
-### PC o navegador
+### Código fuente para PC (ZIP)
+
+[Descargar ZIP de código fuente para PC](https://github.com/VibeOpenDev/HyperOS-Gym-Open/archive/refs/tags/v1.6.2-beta.2.zip)
 
 1. Instala Node.js 22 o posterior y usa un navegador moderno.
 2. Descarga y descomprime el ZIP.
